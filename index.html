@@ -125,33 +125,24 @@
 
         function redirect() {
             try {
-                // Pega o prompt da URL atual
                 const params = new URLSearchParams(window.location.search);
-                const prompt = params.get('prompt');
-                
-                if (!prompt) {
-                    showError('❌ Nenhum prompt encontrado na URL');
+                const target = params.get('target'); // agora pega a URL inteira
+        
+                if (!target) {
+                    showError('❌ Nenhum destino encontrado na URL');
                     return;
                 }
-
-                updateStatus('✅ Prompt detectado! Redirecionando...');
-                
-                // Constrói a URL do Lovable
-                const lovableUrl = `https://lovable.dev/?prompt=${encodeURIComponent(prompt)}`;
-                
-                // Atualiza o link manual
-                document.getElementById('manualLink').href = lovableUrl;
-                
-                // Log para debug
-                console.log('🔍 Prompt recebido:', prompt);
-                console.log('🔗 URL de destino:', lovableUrl);
-                
-                // Redireciona após 2 segundos
+        
+                updateStatus('✅ URL detectada! Redirecionando...');
+                document.getElementById('manualLink').href = target;
+        
+                console.log('🔗 URL de destino:', target);
+        
                 setTimeout(() => {
                     updateStatus('🎯 Abrindo Lovable...');
-                    window.location.href = lovableUrl;
+                    window.location.href = target;
                 }, 2000);
-                
+        
             } catch (error) {
                 console.error('Erro:', error);
                 showError('❌ Erro ao processar redirecionamento');
